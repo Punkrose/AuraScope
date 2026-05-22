@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
+<meta name="theme-color" content="#0a0a18" />
+<title>AuraScope — Read Your Aura in 3 Seconds</title>
+<meta name="description" content="Drop your name and vibe. AuraScope reveals your aura colors, energy reading, and a shareable card for TikTok, Instagram & X." />
+<meta property="og:title" content="AuraScope — Read Your Aura" />
+<meta property="og:description" content="What's your aura? Find out and share it." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3CradialGradient id='a'%3E%3Cstop offset='0' stop-color='%23ff6ad5'/%3E%3Cstop offset='0.5' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%2300d4ff'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='50' cy='50' r='42' fill='url(%23a)'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+
+  <main class="container">
+    <header class="hero">
+      <div class="logo">
+        <span class="logo-orb"></span>
+        <span class="logo-text">AuraScope</span>
+      </div>
+      <h1 class="title">What's your <span class="grad">aura</span>?</h1>
+      <p class="subtitle">Drop your name and vibe. Get your aura read in 3 seconds. Share the card.</p>
+    </header>
+
+    <section class="card glass" id="input-card">
+      <label class="field">
+        <span class="label">Your name</span>
+        <input id="name" type="text" maxlength="40" placeholder="e.g. Maya" autocomplete="off" />
+      </label>
+      <label class="field">
+        <span class="label">Describe your vibe (anything)</span>
+        <textarea id="vibe" rows="3" maxlength="240" placeholder="e.g. coffee at sunrise, vinyl records, midnight walks"></textarea>
+      </label>
+      <button id="reveal" class="btn">Reveal my aura</button>
+      <p class="hint">No accounts. No tracking. Just vibes.</p>
+    </section>
+
+    <section class="card glass result hidden" id="result-card" aria-live="polite">
+      <div class="result-grid">
+        <div class="aura-visual">
+          <canvas id="aura-canvas" width="640" height="640" aria-label="Your aura visualization"></canvas>
+        </div>
+        <div class="aura-info">
+          <div class="aura-label" id="aura-label">—</div>
+          <div class="aura-name" id="aura-name">—</div>
+          <div class="aura-score">
+            <div class="score-row"><span>Energy</span><div class="bar"><div id="bar-energy"></div></div></div>
+            <div class="score-row"><span>Calm</span><div class="bar"><div id="bar-calm"></div></div></div>
+            <div class="score-row"><span>Magnetism</span><div class="bar"><div id="bar-magnet"></div></div></div>
+            <div class="score-row"><span>Clarity</span><div class="bar"><div id="bar-clarity"></div></div></div>
+          </div>
+          <p class="aura-reading" id="aura-reading">—</p>
+          <div class="palette" id="palette"></div>
+          <div class="actions">
+            <button id="download" class="btn btn-soft">Download card</button>
+            <button id="share" class="btn btn-soft">Share</button>
+            <button id="again" class="btn btn-ghost">Try another vibe</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <h2>How it works</h2>
+      <ol>
+        <li>Your name and vibe are turned into a deterministic hash.</li>
+        <li>The hash maps to one of 24 aura archetypes with unique color palettes.</li>
+        <li>Your scores and reading are generated from the hash signature.</li>
+        <li>Same input = same aura. Always. Try it.</li>
+      </ol>
+      <p class="hint">100% client-side. Nothing leaves your browser.</p>
+    </section>
+
+    <footer>
+      <span>AuraScope · MIT · <a href="https://github.com/Punkrose/AuraScope" target="_blank" rel="noopener">GitHub</a></span>
+    </footer>
+  </main>
+
+  <script src="aura.js"></script>
+</body>
+</html>
